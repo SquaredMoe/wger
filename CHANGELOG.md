@@ -60,6 +60,10 @@ Progression requirements can now reference the top of the prescribed range via t
 * `wger load-online-fixtures` downloads the ingredient fixture from
   `https://wger.de/media/ingredients/` instead of GitHub. A failed download now
   stops with an error instead of trying to load the error page.
+* `/api/v2/trophy/progress/?include_repeatable=true` no longer reports earned
+  trophies that are not repeatable as unearned.
+* Creating guest accounts with demo entries is now limited to 10 per IP address
+  and day. Above that, visitors get an empty guest account.
 
 ## New settings
 *(for self-hoster)*
@@ -79,6 +83,14 @@ Progression requirements can now reference the top of the prescribed range via t
 * Creating exercises via `POST /api/v2/exercise/` now requires the `add_exercise`
   permission. Regular users should use `/api/v2/exercise-submission/`, which
   creates the exercise together with at least one translation.
+* Uploading exercise images and videos is now rate-limited (50 images and 10
+  videos per user and day, users with the `add_exercise` permission are exempt),
+  and `ALLOW_UPLOAD_VIDEOS=False` now actually disables video uploads.
+* `POST /api/v2/check-language/` is now rate-limited (30 requests per minute per
+  user or IP address) and only checks the first 10,000 characters of the input.
+* Opening the logout URL no longer logs out directly but asks for
+  confirmation first, so a link on another site can't log users out (and
+  delete guest accounts with their data).
 
 ## Upgrade steps
 
